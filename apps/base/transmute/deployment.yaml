@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: transmute
-          image: ghcr.io/transmute-app/transmute:v2.1
+          image: ghcr.io/transmute-app/transmute:v2.2
           ports:
             - containerPort: 3313
           resources:
