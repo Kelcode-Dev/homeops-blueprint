@@ -5,7 +5,7 @@ metadata:
   namespace: databases
 spec:
   # Run daily at 2 AM UTC
-  schedule: "0 2 * * *"
+  schedule: "0 2 * * * *"
   # Reference to the PostgreSQL cluster
   cluster:
     name: pg-shared
