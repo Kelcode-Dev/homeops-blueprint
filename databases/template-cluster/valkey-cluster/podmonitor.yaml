@@ -1,0 +1,18 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: valkey-cluster
+  namespace: valkey-cluster
+  labels:
+    app.kubernetes.io/name: valkey-cluster
+    tags.fluxcd.io/reconcile: "true"
+spec:
+  namespaceSelector:
+    matchNames:
+      - valkey-cluster
+  selector:
+    matchLabels:
+      valkey.io/cluster: cluster
+  podMetricsEndpoints:
+    - port: metrics
