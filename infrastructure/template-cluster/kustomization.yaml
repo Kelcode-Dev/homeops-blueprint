@@ -17,3 +17,5 @@ resources:
   # - valkey-operator
   # Optional: Kubernetes object-state metrics (see kube-state-metrics/README.md).
   # - kube-state-metrics
+  # Optional: NVIDIA GPU telemetry (see nv-dcgm-exporter/README.md).
+  # - nv-dcgm-exporter

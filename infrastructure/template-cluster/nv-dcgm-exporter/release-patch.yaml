@@ -1,0 +1,13 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: dcgm-exporter
+  namespace: nvidia
+spec:
+  values:
+    # Set to true only if ServiceMonitor CRDs are installed and discovered.
+    serviceMonitor:
+      enabled: false
+
+    # Use a different runtime only if your cluster provides NVIDIA support through it.
+    # runtimeClassName: nvidia

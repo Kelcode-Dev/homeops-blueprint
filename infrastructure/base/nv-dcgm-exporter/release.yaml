@@ -1,0 +1,54 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: dcgm-exporter
+  namespace: nvidia
+spec:
+  interval: 24h
+  chart:
+    spec:
+      chart: dcgm-exporter
+      version: "4.10.0"
+      sourceRef:
+        kind: HelmRepository
+        name: nvgpu
+        namespace: flux-system
+  values:
+    runtimeClassName: nvidia
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        add:
+          - SYS_ADMIN
+        drop:
+          - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: false
+      runAsUser: 0
+      seccompProfile:
+        type: RuntimeDefault
+
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "128Mi"
+      limits:
+        cpu: "500m"
+        memory: "1Gi"
+
+    # Match the GPU-node selector used by the NVIDIA device plugin.
+    nodeSelector:
+      node-role.kubernetes.io/gpu-worker: "true"
+
+    # Tolerate dedicated GPU nodes without allowing unrestricted scheduling.
+    tolerations:
+      - effect: NoSchedule
+        key: node-role.kubernetes.io/control-plane
+        operator: Exists
+      - effect: NoSchedule
+        key: nvidia.com/gpu
+        operator: Exists
+
+    # Override the chart default so a Prometheus Operator CRD is not required.
+    serviceMonitor:
+      enabled: false
