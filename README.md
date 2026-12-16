@@ -109,6 +109,8 @@ flux get kustomizations --watch
 
 ## Optional components
 
+- [ClamAV](infrastructure/template-cluster/clamav/README.md) (opt-in, internal malware scanning service)
+
 - [NVIDIA DCGM Exporter](infrastructure/template-cluster/nv-dcgm-exporter/README.md) (opt-in GPU metrics, independent of the monitoring stack)
 
 - [kube-state-metrics](infrastructure/template-cluster/kube-state-metrics/README.md) (opt-in, independent of the monitoring stack)

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: clamav-database
+  namespace: clamav
+spec:
+  # CHANGE this to match your cluster's StorageClass before enabling ClamAV.
+  storageClassName: nfs-client
