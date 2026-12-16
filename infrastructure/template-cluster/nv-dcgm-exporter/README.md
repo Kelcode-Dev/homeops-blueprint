@@ -11,7 +11,8 @@ the exporter.
 - An NVIDIA RuntimeClass named `nvidia`, unless overridden for your cluster
 - GPU worker nodes labelled `node-role.kubernetes.io/gpu-worker=true` (matching
   the device plugin); adapt both components if using different node labels
-- The `nvidia` namespace, provided by the existing NVIDIA device-plugin base
+- The shared `nvidia` namespace, provided by `infrastructure/base/nvidia` (already
+  included in the template cluster)
 
 The exporter needs GPU visibility, the kubelet pod-resources socket and elevated
 permissions (including SYS_ADMIN for profiling metrics). The existing
@@ -21,7 +22,10 @@ second instance.
 
 ## Enable
 
-1. Ensure NVIDIA GPU support is configured as described above.
+1. Ensure NVIDIA GPU support is configured as described above and retain the
+   shared `../base/nvidia` entry in the infrastructure Kustomization. The device
+   plugin and exporter may be selected independently; do not remove the shared
+   namespace while any NVIDIA workloads still need it.
 2. Uncomment `# - nv-dcgm-exporter` in
    `infrastructure/template-cluster/kustomization.yaml` (or the corresponding
    cluster overlay).
