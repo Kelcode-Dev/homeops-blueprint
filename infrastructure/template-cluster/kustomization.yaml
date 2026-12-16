@@ -21,3 +21,5 @@ resources:
   # - kube-state-metrics
   # Optional: NVIDIA GPU telemetry (see nv-dcgm-exporter/README.md).
   # - nv-dcgm-exporter
+  # Optional: internal malware scanning (see clamav/README.md).
+  # - clamav
