@@ -109,6 +109,8 @@ flux get kustomizations --watch
 
 ## Optional components
 
+- [NVIDIA DCGM Exporter](infrastructure/template-cluster/nv-dcgm-exporter/README.md) (opt-in GPU metrics, independent of the monitoring stack)
+
 - [kube-state-metrics](infrastructure/template-cluster/kube-state-metrics/README.md) (opt-in, independent of the monitoring stack)
 
 - [Valkey Operator and sharded Valkey Cluster](databases/template-cluster/valkey-cluster/README.md) (opt-in, independent of standalone Valkey and the monitoring stack)

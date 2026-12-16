@@ -2,6 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+  # Shared namespace for NVIDIA components; retain while any are enabled.
+  - ../base/nvidia
   - ../base/nv-device-plugin
   - ../base/metrics-server
   - ../base/postgres-operator
@@ -17,3 +19,5 @@ resources:
   # - valkey-operator
   # Optional: Kubernetes object-state metrics (see kube-state-metrics/README.md).
   # - kube-state-metrics
+  # Optional: NVIDIA GPU telemetry (see nv-dcgm-exporter/README.md).
+  # - nv-dcgm-exporter
