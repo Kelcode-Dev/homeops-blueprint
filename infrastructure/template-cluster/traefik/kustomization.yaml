@@ -5,4 +5,4 @@ patches:
   - path: traefik-patch.yaml
     target:
       kind: HelmRelease
-      name: tsop
+      name: traefik
