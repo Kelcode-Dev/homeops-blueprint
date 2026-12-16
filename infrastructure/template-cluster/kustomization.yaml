@@ -15,3 +15,5 @@ resources:
   - smtp
   # Optional: operator-managed Valkey Cluster (see databases/template-cluster/valkey-cluster/README.md).
   # - valkey-operator
+  # Optional: Kubernetes object-state metrics (see kube-state-metrics/README.md).
+  # - kube-state-metrics
