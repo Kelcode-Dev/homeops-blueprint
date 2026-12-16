@@ -9,6 +9,10 @@ spec:
   # PostgreSQL version
   imageName: ghcr.io/cloudnative-pg/postgresql:18.3-system-trixie
 
+  # Rolling update configuration
+  primaryUpdateStrategy: unsupervised
+  primaryUpdateMethod: switchover
+
   affinity:
     nodeSelector:
       node-role.kubernetes.io/cpu-worker: "true"
