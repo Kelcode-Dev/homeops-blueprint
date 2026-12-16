@@ -25,7 +25,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./infrastructure/talos-eternium/cilium-configs
+  path: ./infrastructure/template-cluster/cilium-configs
   prune: true
   dependsOn:
     - name: infrastructure
