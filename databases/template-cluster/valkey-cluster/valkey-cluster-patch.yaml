@@ -1,0 +1,35 @@
+---
+apiVersion: valkey.io/v1alpha1
+kind: ValkeyCluster
+metadata:
+  name: cluster
+  namespace: valkey-cluster
+spec:
+  persistence:
+    # CHANGE this to match your cluster's storage class.
+    storageClassName: nfs-client
+
+  # Both passwords must be supplied by a locally generated SOPS Secret.
+  # Applications should authenticate as a restricted user, not default.
+  acl:
+    users:
+      - name: default
+        state: Enabled
+        password:
+          type: Secret
+          secret:
+            name: valkey-cluster-users
+            keys:
+              - valkey-password
+        permissions: "+@all ~* &*"
+
+      - name: app
+        state: Enabled
+        password:
+          type: Secret
+          secret:
+            name: valkey-cluster-users
+            keys:
+              - app-password
+        # Example ACL; adjust commands and key/channel patterns for your app.
+        permissions: "+@read +@write +@connection +@transaction -@dangerous -@admin +info +cluster|info +cluster|slots +cluster|shards ~app:* &app:*"

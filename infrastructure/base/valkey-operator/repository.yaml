@@ -1,0 +1,9 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: valkey-operator
+  namespace: flux-system
+spec:
+  interval: 24h
+  url: https://valkey.io/valkey-helm/

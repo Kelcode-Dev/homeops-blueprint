@@ -107,6 +107,10 @@ Watch the reconciliation process. The infrastructure must be "Ready" before apps
 flux get kustomizations --watch
 ```
 
+## Optional components
+
+- [Valkey Operator and sharded Valkey Cluster](databases/template-cluster/valkey-cluster/README.md) (opt-in, independent of standalone Valkey and the monitoring stack)
+
 ## 🛡️ Security & CI
 
 * **Transparent Secrets**: Use `.secret.yaml` for raw data, then encrypt to `.sops.yaml`, alternatively encrypt in-place to reduce the risk of forgetting. Our `.gitignore` is configured to prevent accidental leaks

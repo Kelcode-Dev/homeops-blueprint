@@ -1,0 +1,39 @@
+---
+apiVersion: valkey.io/v1alpha1
+kind: ValkeyCluster
+metadata:
+  name: cluster
+  namespace: valkey-cluster
+  labels:
+    app.kubernetes.io/name: valkey
+    app.kubernetes.io/instance: valkey-cluster
+    app.kubernetes.io/component: database
+    tags.fluxcd.io/reconcile: "true"
+spec:
+  # Three shards, each with a primary and a replica.
+  shards: 3
+  replicasPerShard: 1
+  workloadType: StatefulSet
+  image: valkey/valkey:9.2.2
+
+  # Each of the six nodes receives its own PVC.
+  persistence:
+    size: 5Gi
+    reclaimPolicy: Retain
+
+  scheduling:
+    node:
+      spread:
+        shard:
+          mode: Preferred
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+
+  exporter:
+    enabled: true

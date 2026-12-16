@@ -1,0 +1,36 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: valkey-operator
+  namespace: valkey-operator
+spec:
+  interval: 30m
+  timeout: 10m
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+  chart:
+    spec:
+      chart: valkey-operator
+      version: "0.10.1"
+      sourceRef:
+        kind: HelmRepository
+        name: valkey-operator
+        namespace: flux-system
+  values:
+    # Restrict the manager both by informer cache and namespaced RBAC.
+    # The watched namespace is created in this infrastructure base.
+    manager:
+      watchNamespaces:
+        - valkey-cluster
+    rbac:
+      namespaced: true
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi

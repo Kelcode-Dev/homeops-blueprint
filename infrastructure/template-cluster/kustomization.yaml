@@ -13,3 +13,5 @@ resources:
   - tailscale
   - nfs-provisioner
   - smtp
+  # Optional: operator-managed Valkey Cluster (see databases/template-cluster/valkey-cluster/README.md).
+  # - valkey-operator
