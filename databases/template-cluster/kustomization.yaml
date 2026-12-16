@@ -8,5 +8,5 @@ kind: Kustomization
 
 resources:
   - ../base/proxysql
-  - ../base/valkey
+  - valkey
   - postgres-cluster

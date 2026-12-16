@@ -14,9 +14,9 @@ spec:
         name: valkey
         namespace: flux-system
   values:
-    dataStorage:
+    persistence:
       enabled: true
-      requestedSize: "1Gi"
+      size: "1Gi"
 
     # Configure metrics
     metrics:

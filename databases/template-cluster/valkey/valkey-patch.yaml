@@ -14,14 +14,13 @@ spec:
           passwordKey: "valkey-password"
 
     # Name of the storage class to use
-    className: "nfs-client"          # CHANGE this to match your storage class
+    persistence:
+      storageClass: "nfs-client"          # CHANGE this to match your storage class
+      size: 1Gi
+      accessModes:
+        - ReadWriteOnce
 
     # Replica configuration for master-replica replication mode
     replica:
       enabled: true
       replicas: 3
-      persistence:
-        size: 1Gi
-        storageClass: nfs-client     # CHANGE this to match your storage class
-        accessModes:
-          - ReadWriteOnce
