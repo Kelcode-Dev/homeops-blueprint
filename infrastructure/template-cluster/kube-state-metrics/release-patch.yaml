@@ -1,0 +1,19 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kube-state-metrics
+  namespace: kube-state-metrics
+spec:
+  values:
+    prometheus:
+      monitor:
+        # Enable only when ServiceMonitor CRDs are installed and your
+        # monitoring stack discovers ServiceMonitors in this namespace.
+        enabled: false
+
+    # Alternatively enable annotation-based discovery, if supported by your scraper.
+    prometheusScrape: false
+
+    # Optional: match your own worker-node labels.
+    # nodeSelector:
+    #   node-role.kubernetes.io/cpu-worker: "true"
