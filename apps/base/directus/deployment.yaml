@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: directus
-          image: directus/directus:12.7
+          image: directus/directus:12.8
           ports:
             - containerPort: 8055
